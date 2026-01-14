@@ -25,7 +25,52 @@ The calendar displays activity levels as follows:
 
 ## Installation
 
-### 1. Place the File
+### Method 1: Hugo Module (Recommended)
+
+Initialize your Hugo site as a module (if not already done):
+
+```bash
+hugo mod init github.com/YOUR_USERNAME/your-hugo-site
+```
+
+Add this module to your site configuration:
+
+```toml
+# config.toml
+[module]
+  [[module.imports]]
+    path = "github.com/mkontani/hugo-github-calendar-parts"
+```
+
+```yaml
+# config.yaml
+module:
+  imports:
+    - path: github.com/mkontani/hugo-github-calendar-parts
+```
+
+Get the module:
+
+```bash
+hugo mod get -u
+```
+
+#### Updating the Module
+
+To update to the latest version:
+
+```bash
+hugo mod get -u github.com/mkontani/hugo-github-calendar-parts
+hugo mod tidy
+```
+
+Or update all modules:
+
+```bash
+hugo mod get -u ./...
+```
+
+### Method 2: Manual Installation
 
 Place `activity-calendar.html` in your project's `layouts/partials/calendar/` directory.
 
@@ -37,7 +82,7 @@ your-hugo-site/
             └── activity-calendar.html
 ```
 
-### 2. Add to Template
+### Add to Template
 
 Add the following code where you want to display the calendar (e.g., `layouts/_default/baseof.html`, `layouts/index.html`, etc.):
 
@@ -165,5 +210,4 @@ MIT
 
 ## References
 
-- [GitHub Contribution Graph](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/managing-contribution-graphs-on-your-profile/viewing-contributions-on-your-profile)
-- [Hugo Partial Templates](https://gohugo.io/templates/partials/)
+- [Hugo Configure Modules](https://gohugo.io/configuration/module/)
